@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/main.css">
+    <title>Piqulina Sin Gluten</title>
+</head>
+<body id="home">
+   <header class="sticky-top"> 
+    <nav class="navbar navbar-expand-lg beige-bg">
+        <!-- El d-flex y justify-content-between aseguran que el logo vaya a la izquierda y el botón a la derecha -->
+        <div class="container-fluid d-flex justify-content-between align-items-center"> 
+            
+            <!-- Cambiamos el div por un enlace nativo de Bootstrap para el logo -->
+            <a class="navbar-brand logo m-0 p-0" href="index.html">
+                <img src="img/Piquilina (4) (1).png" alt="logo-piqui">  
+            </a>
+
+            <!-- El botón hamburguesa se mantiene a la derecha automáticamente -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Agregamos ms-auto a la lista para que en pantallas grandes el menú flote a la derecha -->
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav text-center ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link color-item" href="pages/vivir-sin-gluten.html">Vivir sin gluten</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link color-item" href="pages/contacto.html">Contactanos</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle color-item" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Recetas
+                        </a>
+                        <!-- dropdown-menu-end evita que el menú de recetas se desborde a los lados en pantallas chicas -->
+                        <ul class="dropdown-menu text-center dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item color-item" href="pages/recetas-dulces.html">Recetas Dulces</a> 
+                            </li>
+                            <li>
+                                <a class="dropdown-item color-item" href="pages/recetas-saladas.html">Recetas Saladas</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div> 
+    </nav>
+</header>
+
+
+        <div id="carouselExampleAutoplaying" class="carousel slide carrousel-item" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="img/flaaan.avif" class="d-block w-100" alt="imagen de flan">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/avena.jpg" class="d-block w-100" alt="crepas de avena y banana">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/tarta.jpeg" class="d-block w-100" alt="tarta de verduras">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    </header>
+    <main>
+        <section>
+            <h1>Recetas mas buscadas</h1>
+            <hr>
+        </section>
+        <section>
+            <article>
+                <img src="img/pastafrola.jpeg" alt="Miniatura de receta de pastafrola de membrillo">
+                <a href="pages/recetas-dulces.html">
+                    <p>Receta de Pastafrola de membrillo sin gluten</p>
+                </a>
+            </article>
+            <article>
+                <img src="img/sorrentinos.jpeg" alt="Miniatura de receta de sorrentinos">
+                <a href="pages/recetas-saladas.html">
+                    <p>Receta de Sorrentinos de jamón y queso sin gluten</p>
+                </a>
+            </article>
+            <article>
+                <img src="img/brownies.jpg" alt="Miniatura de receta brownies sin gluten">
+                <a href="pages/recetas-dulces.html">
+                    <p>Receta Brownies sin gluten</p>
+                </a>
+            </article>
+            <article>
+                <img src="img/pan.jpeg" alt="Miniatura de receta de pan">
+                <a href="pages/recetas-saladas.html">
+                    <p>Receta de Pan sin gluten</p>
+                </a>
+            </article>
+            <article>
+                <img src="img/avena.jpg" alt="miniatura de receta de crepas de avena y banana">
+                <a href="pages/recetas-dulces.html">
+                    <p>Receta de Crepas de avena y banana sin gluten</p>
+                </a>
+            </article>
+            <article>
+                <img src="img/pizza.jpeg" alt="pizza">
+                <a href="pages/recetas-saladas.html">
+                    <p>Receta de Pizza sin gluten</p>
+                </a>
+            </article>
+        </section>
+    </main>
+    <footer>
+        <nav class="redes-sociales" aria-label="Redes sociales">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="enlace-red">
+                <img src="img/instagram.svg" alt="Síguenos en Instagram">
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="enlace-red">
+                <img src="img/facebook.svg" alt="Síguenos en Facebook">
+            </a>
+            <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="enlace-red">
+                <img src="img/whatsapp.svg" alt="Contáctanos por WhatsApp">
+            </a>
+        </nav>
+        <p class="copyright">&copy; Todos los derechos reservados</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

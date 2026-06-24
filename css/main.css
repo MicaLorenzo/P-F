@@ -1,0 +1,584 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --beige-claro: #fcf9f2;   /* Fondo general de la página y del logo */
+    --beige-medio: #f4edd9;   /* Fondo de secciones destacadas o degradados */
+    --rosa-viejo: #bc8f8f;    /* Elementos interactivos y detalles destacados */
+    --rosa-oscuro: #a37676;   /* Estado hover para enlaces y botones */
+    --marron-oscuro: #3e2723; /* Texto principal y barras elegantes */
+    --marron-suave: #5d4037;  /* Subtítulos o texto secundario */
+    --blanco: #ffffff;
+}
+
+body{
+    font-family: 'Playfair Display', 'Georgia', serif; 
+    background-color: #faf4ee;
+    color: var(--marron-oscuro);
+    line-height: 1.6; 
+}
+
+/*NAVBAR*/
+/* --- ESTILOS GENERALES Y PARA CELULARES (MÓVIL) --- */
+.navbar {
+    background-color: #faf4ee; 
+    /* En celulares usamos un padding pequeño (15px arriba/abajo y 20px a los lados) */
+    padding: 15px 20px;
+    box-shadow: 0 2px 10px rgba(62, 39, 35, 0.05);
+}
+
+.navbar > div {
+    display: flex;
+    width: 100%;
+    justify-content: space-between; 
+    align-items: center; 
+    flex-wrap: nowrap; /* Evita estrictamente que el botón se baje */
+}
+
+/* Reducimos el logo en celulares para que entre perfectamente junto al botón */
+.logo img {
+    max-height: 60px; 
+    width: auto;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-collapse {
+    justify-content: flex-end; 
+    flex-grow: 0;
+    width: 100%; /* Asegura que al desplegarse ocupe el ancho correcto */
+}
+
+/* Corregido el espacio: .nav-link.color-item (sin espacio porque están en la misma etiqueta) */
+.navbar-nav .nav-link.color-item {
+    color: var(--marron-oscuro);
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link.color-item:hover {
+    color: var(--rosa-oscuro);
+}
+
+.dropdown-menu {
+    background-color: var(--beige-claro);
+    border: 1px solid var(--beige-medio);
+}
+
+.dropdown-item.color-item {
+    color: var(--marron-oscuro);
+    font-size: 14px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-item.color-item:hover {
+    background-color: var(--beige-medio);
+    color: var(--rosa-oscuro);
+}
+
+/* --- ESTILOS PARA COMPUTADORAS (Pantallas grandes desde 992px) --- */
+@media (min-width: 992px) {
+    .navbar {
+        /* Aquí recuperas tus 77px de espacio lateral que querías para la compu */
+        padding: 15px 77px;
+    }
+    
+    /* El logo recupera su tamaño grande de 100px solo en computadoras */
+    .logo img {
+        max-height: 100px;
+    }
+}
+
+
+/*HOME*/
+/* ==========================================
+   2. HOME Y CARRUSEL
+   ========================================== */
+.carousel-item img {
+    height: 510px;         
+    object-fit: cover;    
+    object-position: center; 
+}
+
+#home main {
+    background-color: #faf4ee; 
+    padding: 40px 20px;   
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    width: 100%;
+}
+
+#home section:first-of-type {
+    display: block; 
+    width: 100%;
+    text-align: center;
+    background-color: #faf4ee;
+    padding: 40px 20px 10px 20px;
+}
+
+#home main section h1 {
+    font-size: 32px; /* Más chico en celular para que entre bien */
+    font-weight: 400;
+    color: var(--marron-oscuro);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 0;        
+    margin-bottom: 20px; 
+}
+
+#home main section hr {
+    width: 50px;
+    height: 3px;
+    background-color: var(--marron-oscuro); 
+    border: none;
+    margin: 0 auto 40px auto; 
+    opacity: 1;
+}
+
+/* --- GRILLA POR DEFECTO: 1 columna en Celulares --- */
+#home section:last-of-type {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 25px;                            
+    padding: 20px;
+    background-color: #faf4ee; 
+    width: 100%;
+    max-width: 1200px;                                
+}
+
+#home article {
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(62, 39, 35, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+}
+
+/* Sombra intensa al pasar el mouse */
+#home article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(62, 39, 35, 0.25);
+}
+
+#home article img {
+    width: 100%;
+    height: 220px; /* Altura cómoda para celulares */    
+    object-fit: cover; 
+}
+
+#home article a {
+    text-decoration: none;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1; 
+    text-align: center;
+}
+
+#home article p {
+    color: var(--marron-oscuro);
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+#home article a:hover p {
+    color: var(--rosa-oscuro);
+}
+
+/* ==========================================
+   3. MEDIA QUERIES (Cambios según la pantalla)
+   ========================================== */
+
+/* Tablets (Desde 600px): Pasa a 2 columnas */
+@media (min-width: 600px) {
+    #home section:last-of-type {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Computadoras (Desde 992px): Pasa a 3 columnas y tamaños originales */
+@media (min-width: 992px) {
+    #home main section h1 {
+        font-size: 46px;
+        letter-spacing: 3px;
+    }
+
+    #home section:last-of-type {
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 30px;                            
+        padding: 20px 40px 40px 40px;
+    }
+
+    #home article img {
+        height: 250px; /* Fotos más altas solo en pantallas grandes */
+    }
+
+    #home article p {
+        font-size: 16px;
+    }
+}
+
+
+
+/*footer*/
+
+footer {
+    background-color: var(--beige-medio);
+    border-top: 2px solid var(--rosa-viejo);
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;       
+    gap: 30px;
+}
+footer section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;       
+    justify-content: space-between;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+footer .redes-sociales {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 55px;
+}
+footer .enlace-red img {
+    width: 32px;
+    height: 32px;
+    transition: transform 0.3s ease;
+}
+
+ footer .enlace-red img:hover {
+    transform: scale(1.2);
+}
+
+.copyright {
+    font-size: 14px;
+    color: var(--marron-suave);
+    text-align: center;
+}
+
+/*VIVIR SIN GLUTEN*/
+
+#pagina-sin-gluten{
+    background-color: #faf4ee;
+    color: var(--marron-oscuro);
+    line-height: 1.6; 
+}
+#pagina-sin-gluten main > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    gap: 1.5rem;     
+    width: 100%;
+    max-width: 800px;  
+    margin: 40px auto;    
+    padding: 0 20px;      
+}
+#pagina-sin-gluten .header-articulo {
+    display: flex;
+    flex-direction: row;  
+    align-items: center;   
+    gap: 20px;             
+    width: 100%;
+}
+#pagina-sin-gluten .header-articulo img {
+    width: 90px;    
+    height: 90px;
+    object-fit: cover;   
+    border-radius: 12px;   
+}
+#pagina-sin-gluten .header-articulo h1 {
+    flex: 1;
+    margin: 0;
+    font-size: 26px;       
+    color: var(--marron-oscuro);
+}
+#pagina-sin-gluten main div hr {
+    width: 100%;         
+    border: none;
+    border-top: 1px solid var(--marron-oscuro);
+    margin: 5px 0;
+    opacity: 0.4;        
+}
+#pagina-sin-gluten main div h2 {
+    width: 100%;
+    margin: 15px 0 0 0;
+    font-size: 22px;
+    color: var(--marron-oscuro);
+}
+#pagina-sin-gluten main div p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--marron-oscuro);
+    text-align: justify;  
+    width: 100%;
+    margin: 0;          
+}
+@media (max-width: 576px) {
+    #pagina-sin-gluten .header-articulo {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* CONTACTANOS */
+
+#contacto .contenedor-contacto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 600px; 
+    margin: 40px auto;   
+    padding: 0 20px;     
+}
+#contacto .contenedor-contacto h2 {
+    font-size: 30px;
+    color: var(--marron-oscuro);
+    margin-bottom: 5px;
+}
+#contacto .contenedor-contacto p {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--marron-oscuro);
+    text-align: center;
+    margin-bottom: 20px;
+}
+#contacto .formulario-contacto {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+} 
+#contacto .grupo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+#contacto .grupo-campo label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--marron-oscuro);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+#contacto .grupo-campo input,
+#contacto .grupo-campo select,
+#contacto .grupo-campo textarea {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 1px solid rgba(74, 53, 37, 0.3); 
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--marron-oscuro);
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#contacto .grupo-campo input:focus,
+#contacto .grupo-campo select:focus,
+#contacto .grupo-campo textarea:focus {
+    border-color: var(--marron-oscuro);
+    box-shadow: 0 0 0 3px rgba(74, 53, 37, 0.1); /* Destello sutil */
+}
+#contacto .grupo-campo textarea {
+    resize: vertical;
+}
+#contacto .btn-enviar {
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: var(--marron-oscuro);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+#contacto .btn-enviar:hover {
+    filter: brightness(1.2); 
+}
+
+#contacto .btn-enviar:active {
+    transform: scale(0.98);
+}
+
+/*recetas dulces y saladas*/
+
+#recetas-dulces, #recetas-saladas {
+    color: #4A4A4A;
+    width: 100%;      
+    max-width: 1200px; /* Incrementado de 900px a 1200px para que entren cómodas las 2 columnas */      
+    margin: 0 auto;
+    padding: 20px 15px;  
+}
+
+#recetas-dulces .seccion-main, #recetas-saladas .seccion-main {
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%; /* Asegura que el título ocupe todo el ancho */
+}
+
+#recetas-dulces .seccion-main h1, #recetas-saladas .seccion-main h1 {
+    color: #FFB7B2;
+    font-size: 2rem;         
+    margin-bottom: 10px;
+}
+
+#recetas-dulces .seccion-main p, #recetas-saladas .seccion-main p {
+    font-size: 1.1rem;
+    color: #666666;
+}
+
+
+#recetas-dulces .receta-container, #recetas-saladas .receta-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+}
+
+#recetas-dulces .receta-completa, #recetas-saladas .receta-completa {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px;         
+    margin-bottom: 0; /* Eliminado el margin porque ahora usamos el 'gap' del contenedor */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+#recetas-dulces .receta-completa h2, #recetas-saladas .receta-completa h2 {
+    color: #FFB7B2;
+    font-size: 1.5rem;    
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#recetas-dulces .receta-completa img, 
+#recetas-saladas .receta-completa img {
+    width: 100%;
+    height: auto; 
+    aspect-ratio: 16 / 9;    
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+#recetas-dulces .introduccion, #recetas-saladas .introduccion {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+#recetas-dulces details, #recetas-saladas details {
+    border-top: 2px solid #B5EAD7;
+    padding-top: 15px;
+}
+
+#recetas-dulces summary, #recetas-saladas summary {
+    font-weight: bold;
+    color: #4A4A4A;
+    cursor: pointer;
+    padding: 10px 0;
+    font-size: 1rem;
+    outline: none;
+    transition: color 0.2s ease;
+}
+
+#recetas-dulces summary:hover, #recetas-saladas summary:hover {
+    color: #FFB7B2;
+}
+
+#recetas-dulces .contenido-desplegable, #recetas-saladas .contenido-desplegable {
+    padding-top: 15px;
+    animation: desplegar 0.3s ease-out;
+}
+
+#recetas-dulces .contenido-desplegable h3, #recetas-saladas .contenido-desplegable h3 {
+    color: #4A4A4A;
+    font-size: 1.2rem;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+#recetas-dulces .contenido-desplegable p, #recetas-saladas .contenido-desplegable p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: #555555;
+}
+
+@keyframes desplegar {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+@media (min-width: 600px) {
+    #recetas-dulces, #recetas-saladas {
+        padding: 30px 20px;
+    }
+    
+    #recetas-dulces .seccion-main h1, #recetas-saladas .seccion-main h1 {
+        font-size: 2.4rem;   
+    }
+    
+    #recetas-dulces .receta-completa, #recetas-saladas .receta-completa {
+        padding: 25px;       
+    }
+}
+
+@media (min-width: 992px) {
+    #recetas-dulces, #recetas-saladas {
+        padding: 40px 20px;  
+    }
+    #recetas-dulces .receta-container, #recetas-saladas .receta-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 30px; 
+        align-items: start; 
+    }
+
+    #recetas-dulces .seccion-main h1, #recetas-saladas .seccion-main h1 {
+        font-size: 2.8rem;   
+    }
+
+    #recetas-dulces .receta-completa, #recetas-saladas .receta-completa {
+        padding: 30px;
+    }
+
+    #recetas-dulces .receta-completa h2, #recetas-saladas .receta-completa h2 {
+        font-size: 1.8rem;
+    }
+}
